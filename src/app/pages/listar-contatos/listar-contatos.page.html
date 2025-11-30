@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Lista de Contatos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/adicionar-contato">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <ion-list-header>
+    <ion-label>Contatos Salvos (Firebase)</ion-label>
+  </ion-list-header>
+  <ion-list>
+    <ion-item *ngFor="let contato of firebaseContacts">
+      <ion-label>
+        <h3>{{ contato.nome }}</h3>
+        <p>{{ contato.email }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  
+  <ion-item-divider></ion-item-divider>
+
+  <ion-list-header>
+    <ion-label>Contatos Externos (JSONPlaceholder)</ion-label>
+  </ion-list-header>
+  <ion-list>
+    <ion-item *ngFor="let user of apiUsers">
+      <ion-label>
+        <h3>{{ user.name }}</h3>
+        <p>{{ user.email }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
